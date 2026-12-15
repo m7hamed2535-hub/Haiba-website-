@@ -27,8 +27,8 @@ const file=(f,type)=>fs.readFile(f,(e,d)=>{res.writeHead(e?404:200,{'Content-Typ
 res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');
 try{
 const u=new URL(q.url,'http://x'),r=(q.method==='HEAD'?'GET':q.method)+' '+u.pathname;
-if(r==='GET /')return file(__dirname+'/public/index.html','text/html; charset=utf-8');
-if(r==='GET /admin')return file(__dirname+'/public/admin.html','text/html; charset=utf-8');
+if(r==='GET /')return file(path.join(__dirname,'index.html'),'text/html; charset=utf-8');
+if(r==='GET /admin')return file(path.join(__dirname,'admin.html'),'text/html; charset=utf-8');
 const up=/^GET \/uploads\/([a-f0-9]+\.jpg)$/.exec(r);if(up)return file(DIR+'/uploads/'+up[1],'image/jpeg');
 if(r==='GET /api/shop')return json(200,{settings:settings(),products:Object.fromEntries(all('products').filter(x=>x.data.on).map(x=>[x.id,x.data]))});
 if(r==='POST /api/orders'){
