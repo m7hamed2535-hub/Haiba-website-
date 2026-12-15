@@ -75,7 +75,7 @@ try {
   const crossSite = await request('/api/logout', { method: 'POST', body: {}, cookie, originValue: 'https://attacker.invalid' });
   assert.equal(crossSite.status, 403, 'cross-origin state change is blocked');
 
-  const malformedPhoto = await request('/api/admin/photo', { method: 'POST', body: { data: 'not-an-image' }, cookie });
+  const malformedPhoto = await request('/api/admin/photo', { method: 'POST', body: { data: 'not-an-image' }, cookie, forwardedFor: '192.0.2.8' });
   assert.equal(malformedPhoto.status, 400, 'malformed image rejected');
 
   const tinyJpeg = 'data:image/jpeg;base64,/9j/2Q==';
