@@ -70,7 +70,7 @@ else if(u.pathname==='/api/admin/photo'){
  if(delta)for(const i of items){const p=getP(i.id);if(p){p.q-=delta*i.q;saveP(i.id,p)}}
  db.prepare('UPDATE orders SET status=? WHERE id=?').run(b.status,o.id);
 }else if(u.pathname==='/api/admin/settings'){
- const s={wa:clean(b.wa).replace(/\D/g,''),feeK:num(b.feeK),feeOther:num(b.feeOther),hero:/^\/uploads\/[a-f0-9]+\.jpg$/.test(b.hero)?b.hero:''};
+ const s={wa:clean(b.wa).replace(/\D/g,''),feeK:num(b.feeK),feeOther:num(b.feeOther),hero:/^\/uploads\/[a-f0-9]+\.jpg$/.test(b.hero)?b.hero:'',logo:/^\/uploads\/[a-f0-9]+\.jpg$/.test(b.logo)?b.logo:''};
  if(!s.wa||s.feeK===null||s.feeOther===null)throw 0;
  db.prepare('UPDATE settings SET data=? WHERE id=1').run(JSON.stringify(s));
 }else return json(404,{error:'Not found'});

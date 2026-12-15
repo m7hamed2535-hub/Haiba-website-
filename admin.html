@@ -27,8 +27,28 @@ article button{width:auto;min-width:96px;margin-inline-end:8px}
 #stats{background:var(--sage);padding:12px 14px;border-radius:4px;color:var(--deep)}
 @media(max-width:520px){body{padding:14px}article button{width:100%;margin:5px 0}}
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:light;--navy:#14213D;--navy2:#20365C;--gold:#C6A15B;--pale:#F3F6FA;--line:#E2E8F0;--ink:#14213D}
+*{box-sizing:border-box}
+body{font:15px/1.7 Manrope,Tajawal,sans-serif;max-width:1080px;padding:clamp(16px,4vw,42px);background:#F3F6FA;color:var(--ink)}
+h1{font:700 clamp(2rem,5vw,3rem)/1.1 "Playfair Display",Tajawal,serif;color:var(--navy);margin:10px 0 24px}
+h2{margin-top:36px;padding:0 0 12px;border-bottom:1px solid #C6A15B;color:var(--navy);font-size:1.2rem}
+p{color:#64748B}label{display:block;font-weight:700;margin:14px 0;color:var(--ink)}
+input,select,button{font:inherit;width:100%;min-height:46px;padding:11px 13px;margin:5px 0;border:1px solid #CBD5E1;border-radius:3px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #355786;outline-offset:1px}
+input[type=checkbox]{width:auto;min-height:auto;accent-color:#14213D}
+button{background:#14213D;color:#fff;border:1px solid #14213D;font-weight:700;cursor:pointer}
+button:hover{background:#263D64}button[type=reset]{background:transparent;color:#14213D}
+article{background:#fff;color:#14213D;padding:18px;margin:12px 0;border:1px solid #E2E8F0;border-radius:4px;box-shadow:0 5px 20px #14213d08}
+article button{width:auto;min-width:100px;margin-inline-end:8px}
+#msg:not(:empty){position:sticky;top:8px;z-index:3;background:#14213D;color:#fff;padding:12px 14px;border-radius:3px}
+#login{max-width:480px;background:#fff;padding:24px;border:1px solid #E2E8F0;border-radius:5px}
+#app{padding-bottom:44px}#stats{background:#E7EDF5;padding:14px 16px;border-left:3px solid #C6A15B;border-radius:3px;color:#14213D}
+#brand-preview{display:block;width:100px;height:100px;object-fit:contain;background:#F3F6FA;border:1px dashed #AAB8CA;padding:8px;margin:10px 0;border-radius:3px}
+@media(max-width:600px){body{padding:14px}article button{width:100%;margin:5px 0}}
+
 </style></head><body>
-<h1>HAIBA BRAND owner</h1><p id="msg" role="alert"></p>
+<header><h1>HAIBA BRAND</h1><p>Brand management studio</p></header><p id="msg" role="alert"></p>
 <form id="login"><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button>Log in</button></form>
 <main id="app" hidden>
 <h2>Orders</h2><p id="stats"></p><input id="find" placeholder="Search name, state or status" aria-label="Search orders"><div id="orders"></div>
@@ -44,7 +64,7 @@ article button{width:auto;min-width:96px;margin-inline-end:8px}
 <label>Photos<input id="photo" type="file" accept="image/*" multiple></label><p id="count"></p><button type="button" id="clear">Remove photos</button>
 <label><input type="checkbox" name="on" checked> Show in store</label>
 <button>Save product</button><button type="reset">New product</button></form>
-<h2>Settings</h2><form id="sf"><label>WhatsApp number<input name="wa" inputmode="numeric" required></label><label>Delivery fee, Khartoum<input name="feeK" type="number" min="0" required></label><label>Delivery fee, other states<input name="feeOther" type="number" min="0" required></label><label>Homepage photo<input id="herofile" type="file" accept="image/*"></label><input type="hidden" name="hero"><button type="button" id="nohero">Remove homepage photo</button><button>Save settings</button></form>
+<h2>Brand identity & settings</h2><form id="sf"><label>Brand logo image<input id="logofile" type="file" accept="image/*"></label><img id="brand-preview" alt="Current brand logo preview" hidden><input type="hidden" name="logo"><label>WhatsApp number<input name="wa" inputmode="numeric" required></label><label>Delivery fee, Khartoum<input name="feeK" type="number" min="0" required></label><label>Delivery fee, other states<input name="feeOther" type="number" min="0" required></label><label>Homepage photo<input id="herofile" type="file" accept="image/*"></label><input type="hidden" name="hero"><button type="button" id="nohero">Remove homepage photo</button><button>Save settings</button></form>
 <button id="out">Log out</button></main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -57,7 +77,7 @@ async function load(){D=await api('/api/admin');$('#login').hidden=true;$('#app'
 const sold=D.orders.filter(o=>['confirmed','delivered'].includes(o.status));
 $('#stats').textContent=`Confirmed sales: ${sold.length} orders, ${sold.reduce((a,o)=>a+o.data.total,0).toLocaleString()} SDG`;
 $('#products').innerHTML=D.products.map(p=>`<article>${esc(p.data.n[0])}: ${p.data.p.toLocaleString()} SDG, stock ${p.data.q}${p.data.on?'':', hidden'}<button data-edit="${p.id}">Edit</button><button data-del="${p.id}">Delete</button></article>`).join('');
-$('#sf').reset();$('#sf').elements.hero.value='';for(const k in D.settings)$('#sf').elements[k].value=D.settings[k]}
+$('#sf').reset();$('#sf').elements.hero.value='';$('#sf').elements.logo.value=D.settings.logo||'';const bp=$('#brand-preview');bp.hidden=!D.settings.logo;if(D.settings.logo)bp.src=D.settings.logo;for(const k in D.settings)if($('#sf').elements[k])$('#sf').elements[k].value=D.settings[k]}
 $('#login').onsubmit=async e=>{e.preventDefault();await api('/api/login',{password:e.target.password.value});e.target.reset();load()};
 $('#find').oninput=orders;
 document.onchange=async e=>{const o=e.target.dataset.order;if(!o)return;try{await api('/api/admin/order',{id:o,status:e.target.value});await load()}catch{const m=$('#msg').textContent;await load();$('#msg').textContent=m}};
@@ -69,6 +89,7 @@ for(const k in v)f[k].value=v[k];f.on.checked=p.on;count();$('#pf').scrollIntoVi
 async function up(file,max){const m=await createImageBitmap(file),k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);return(await api('/api/admin/photo',{data:c.toDataURL('image/jpeg',.85)})).url}
 $('#photo').onchange=async e=>{for(const f of e.target.files){img.push(await up(f,1200));count()}};
 $('#herofile').onchange=async e=>{$('#sf').elements.hero.value=await up(e.target.files[0],1600);$('#msg').textContent='Photo uploaded. Press Save settings.'};
+$('#logofile').onchange=async e=>{if(!e.target.files[0])return;const u=await up(e.target.files[0],900);$('#sf').elements.logo.value=u;$('#brand-preview').src=u;$('#brand-preview').hidden=false;$('#msg').textContent='Logo uploaded. Press Save settings.'};
 $('#nohero').onclick=()=>{$('#sf').elements.hero.value='';$('#msg').textContent='Press Save settings to remove the photo.'};
 $('#clear').onclick=()=>{img=[];count()};
 $('#pf').onreset=()=>{id=null;img=[];$('#count').textContent=''};
