@@ -24,7 +24,7 @@ async function body(q){if(!q.headers['content-type']?.startsWith('application/js
 http.createServer(async(q,res)=>{
 const json=(code,o,h={})=>{res.writeHead(code,{'Content-Type':'application/json',...h});res.end(JSON.stringify(o))};
 const file=(f,type)=>fs.readFile(f,(e,d)=>{res.writeHead(e?404:200,{'Content-Type':type});res.end(e?'':d)});
-res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');
+res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');res.setHeader('Cache-Control','no-store');
 try{
 const u=new URL(q.url,'http://x'),r=(q.method==='HEAD'?'GET':q.method)+' '+u.pathname;
 if(r==='GET /')return file(path.join(__dirname,'index.html'),'text/html; charset=utf-8');
