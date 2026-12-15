@@ -1,4 +1,4 @@
-name: HAIBA quality checks
+name: HAIBA quality checks # launch validation
 
 on:
   workflow_dispatch:
