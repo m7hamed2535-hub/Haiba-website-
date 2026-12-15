@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HAIBA BRAND</title>
 <meta name="claude:search" content="Storefront for HAIBA BRAND, a classic menswear label selling shirts and trousers. Visitors browse in English or Arabic, pick size and color, fill a cart and send the order on WhatsApp. Ivory, black and champagne gold design with sample products.">
+<meta name="description" content="Discover HAIBA BRAND: considered classic menswear, refined shirts and trousers, and a simple bilingual shopping experience in English and Arabic.">
+<meta name="theme-color" content="#14213D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HAIBA BRAND — Modern Classic Menswear">
+<meta property="og:description" content="Classic shirts and trousers. Cut sharp. Worn quietly.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F0E8;--fg:#111111;--mut:#333333;--gold:#C5A46D;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -186,6 +191,33 @@ footer .btn:hover{background:#C6A15B;color:#14213D;border-color:#C6A15B}
 @media(max-width:700px){header{padding:12px 4%;gap:10px}.logo{font-size:.86rem;letter-spacing:.11em}nav{gap:14px;overflow-x:auto;white-space:nowrap;padding:4px 0 7px}nav a{font-size:.72rem}.hero{min-height:64vh;padding:56px 6%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}section{padding:54px 5%}.card h3{font-size:.9rem}.card{padding-bottom:10px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:light}}
 
+
+/* Quality pass: readable type, resilient mobile layout, and clear focus states. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; }
+p, li, details { overflow-wrap: anywhere; }
+button, .btn, input, textarea, select { min-height: 44px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.ph img { display: block; }
+@media (max-width: 700px) {
+  header { align-items: center; }
+  nav { max-width: 100%; scrollbar-width: thin; }
+  nav a { flex: 0 0 auto; }
+  header button { flex: 0 0 auto; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero h1 { font-size: clamp(2.65rem, 12vw, 4.4rem); }
+  .hero p { font-size: 1rem; }
+  dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .line { grid-template-columns: 56px minmax(0, 1fr); }
+}
+@media (min-width: 701px) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(260px, .95fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
@@ -235,7 +267,7 @@ const FAQ=[[["Frequently asked questions","الأسئلة الشائعة"],["How
 const $=s=>document.querySelector(s),t=k=>T[k][L],m=v=>v.toLocaleString("en-US")+(L?" ج.س":" SDG");
 let L=0,cart=[],cat="all",sel;
 try{L=+localStorage.lang||0;cart=JSON.parse(localStorage.cart||"[]")}catch(e){}
-const art=(p,c,i=0)=>p.img.length?`<img src="${p.img[i]||p.img[0]}" alt="${p.n[L]}">`:p.k=="o"?`<i class="g s" style="inset:7% 24% 51%"></i><i class="g t" style="inset:50% 29% 5%"></i>`:`<i class="g ${p.k}"></i>`;
+const art=(p,c,i=0)=>p.img.length?`<img src="${p.img[i]||p.img[0]}" alt="${p.n[L]}" loading="lazy" decoding="async">`:p.k=="o"?`<i class="g s" style="inset:7% 24% 51%"></i><i class="g t" style="inset:50% 29% 5%"></i>`:`<i class="g ${p.k}"></i>`;
 const frame=(p,c,i)=>`<span class="ph" style="--c:${C[c][0]}" role="img" aria-label="${p.n[L]}, ${C[c][L+1]}">${art(p,c,i)}</span>`;
 const left=id=>P[id].q-cart.reduce((a,x)=>a+(x.id==id?x.q:0),0);
 function page(){
