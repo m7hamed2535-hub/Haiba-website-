@@ -6,11 +6,11 @@
 <title>HAIBA BRAND</title>
 <meta name="claude:search" content="Storefront for HAIBA BRAND, a classic menswear label selling shirts and trousers. Visitors browse in English or Arabic, pick size and color, fill a cart and send the order on WhatsApp. Ivory, black and champagne gold design with sample products.">
 <meta name="description" content="Discover HAIBA BRAND: considered classic menswear, refined shirts and trousers, and a simple bilingual shopping experience in English and Arabic.">
-<meta name="theme-color" content="#14213D">
+<meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HAIBA BRAND — Modern Classic Menswear">
 <meta property="og:description" content="Classic shirts and trousers. Cut sharp. Worn quietly.">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F0E8;--fg:#111111;--mut:#333333;--gold:#C5A46D;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111111;--fg:#F5F0E8;--mut:#c9c4ba;color-scheme:dark}}
@@ -216,6 +216,63 @@ nav a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Mobile refinement: keep anchor targets clear of the two-row sticky header
+   and give the trouser-mark enough breathing room on narrow screens. */
+@media (max-width: 700px) {
+  html { scroll-padding-top: calc(145px + env(safe-area-inset-top, 0px)); }
+  main > section[id] { scroll-margin-top: calc(145px + env(safe-area-inset-top, 0px)); }
+  .hero .mark { width: min(76vw, 340px); }
+  nav { justify-content: space-between; }
+}
+
+
+/* HAIBA editorial storefront refinement */
+body { font-size: 15px; line-height: 1.68; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.6rem); line-height: 1.08; }
+h2 { font-size: clamp(1.65rem, 3.5vw, 2.55rem); line-height: 1.16; }
+.hero h1 { font-size: clamp(2.35rem, 6.2vw, 4.7rem); max-width: 13ch; }
+.hero p { font-size: .98rem; line-height: 1.8; }
+.logo { font-size: .9rem; letter-spacing: .12em; }
+.brand-logo-img { width: 28px; height: 28px; background: transparent; border-radius: 0; }
+.heroimg {
+  display: block;
+  width: min(100%, 410px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 70vh;
+  justify-self: center;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid #D9C18E;
+  border-radius: 2px;
+  box-shadow: 0 22px 55px #050b18a6;
+}
+@media (max-width: 700px) {
+  body { font-size: 14.5px; }
+  header { padding: 10px 4%; gap: 8px; }
+  header .logo { font-size: .76rem; letter-spacing: .08em; gap: 7px; }
+  .brand-logo-img { width: 24px; height: 24px; }
+  header button { font-size: .82rem; padding: 4px 9px; min-height: 38px; }
+  nav { gap: 12px; }
+  nav a { font-size: .76rem; }
+  .hero { min-height: auto; padding: 44px 6% 52px; gap: 28px; }
+  .hero h1 { font-size: clamp(2rem, 8.2vw, 3rem); line-height: 1.12; }
+  .hero p { font-size: .9rem; }
+  .hero .btn { font-size: .88rem; padding: 10px 16px; }
+  .heroimg { width: min(82vw, 330px); max-height: 58vh; aspect-ratio: 4 / 5; }
+  .hero .mark { width: min(68vw, 290px); }
+  section { padding: 44px 5%; }
+  #col h2, #look h2, #about h2 { font-size: 1.8rem; }
+  .card h3 { font-size: .88rem; }
+  .card>div:not(.ph) { font-size: .88rem; }
+  .row button { font-size: .84rem; padding: 7px 11px; }
+  details { font-size: .92rem; }
+}
+@media (min-width: 701px) {
+  .heroimg { width: min(100%, 390px); }
 }
 
 </style>
