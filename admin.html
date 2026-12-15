@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>HAIBA owner</title>
+<style>
+body{font:16px system-ui;margin:0 auto;max-width:680px;padding:16px;background:#F5F0E8;color:#111}
+h2{border-bottom:2px solid #C5A46D}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid #777}
+input[type=checkbox]{width:auto}button{background:#111;color:#F5F0E8}
+article{background:#fff;color:#111;padding:12px;margin:8px 0}[hidden]{display:none!important}#msg:not(:empty){position:sticky;top:0;background:#111;color:#fff;padding:10px}
+</style></head><body>
+<h1>HAIBA BRAND owner</h1><p id="msg" role="alert"></p>
+<form id="login"><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button>Log in</button></form>
+<main id="app" hidden>
+<h2>Orders</h2><p id="stats"></p><input id="find" placeholder="Search name, state or status" aria-label="Search orders"><div id="orders"></div>
+<h2>Products</h2><div id="products"></div>
+<h2>Add or edit a product</h2>
+<form id="pf">
+<label>Name in English<input name="en" required></label><label>Name in Arabic<input name="ar"></label>
+<label>Type<select name="k"><option value="t">Trousers</option><option value="s">Shirt</option><option value="o">Outfit</option></select></label>
+<label>Price (SDG)<input name="price" type="number" min="0" required></label><label>Stock<input name="stock" type="number" min="0" required></label>
+<label>Sizes, with commas<input name="sizes" required></label><label>Colors: ivory, black, char, sand, navy<input name="colors" required></label>
+<label>Collections: shirts, formal, casual, outfits, new, best<input name="cat"></label>
+<label>Description in English<input name="den"></label><label>Description in Arabic<input name="dar"></label>
+<label>Photos<input id="photo" type="file" accept="image/*" multiple></label><p id="count"></p><button type="button" id="clear">Remove photos</button>
+<label><input type="checkbox" name="on" checked> Show in store</label>
+<button>Save product</button><button type="reset">New product</button></form>
+<h2>Settings</h2><form id="sf"><label>WhatsApp number<input name="wa" inputmode="numeric" required></label><label>Delivery fee, Khartoum<input name="feeK" type="number" min="0" required></label><label>Delivery fee, other states<input name="feeOther" type="number" min="0" required></label><label>Homepage photo<input id="herofile" type="file" accept="image/*"></label><input type="hidden" name="hero"><button type="button" id="nohero">Remove homepage photo</button><button>Save settings</button></form>
+<button id="out">Log out</button></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let D,id=null,img=[];
+async function api(url,b,method='POST'){const r=await fetch(url,b?{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json();$('#msg').textContent=d.error||'';if(r.status===401){$('#login').hidden=false;$('#app').hidden=true}if(!r.ok)throw 0;return d}
+const count=()=>$('#count').textContent=img.length+' photo(s). Press Save product to keep changes.';
+function orders(){const f=$('#find').value.toLowerCase();
+$('#orders').innerHTML=D.orders.filter(o=>(o.status+JSON.stringify(o.data)).toLowerCase().includes(f)).map(o=>{const x=o.data;return`<article><b>#${o.id} ${esc(x.name)}</b> (${o.created} UTC)<br>${esc(x.state)}, ${esc(x.area)}<br>${x.items.map(i=>esc(`${i.q} × ${i.name}, ${i.s}, ${i.c}`)).join('<br>')}<br>Total ${x.total.toLocaleString()} SDG with delivery<br>${esc(x.notes)}<select data-order="${o.id}" aria-label="Order status">${[['submitted','Sent to website, not confirmed'],['confirmed','Confirmed on WhatsApp'],['delivered','Delivered'],['cancelled','Cancelled']].map(([v,l])=>`<option value="${v}" ${v===o.status?'selected':''}>${l}</option>`).join('')}</select></article>`}).join('')||'No orders.'}
+async function load(){D=await api('/api/admin');$('#login').hidden=true;$('#app').hidden=false;orders();
+const sold=D.orders.filter(o=>['confirmed','delivered'].includes(o.status));
+$('#stats').textContent=`Confirmed sales: ${sold.length} orders, ${sold.reduce((a,o)=>a+o.data.total,0).toLocaleString()} SDG`;
+$('#products').innerHTML=D.products.map(p=>`<article>${esc(p.data.n[0])}: ${p.data.p.toLocaleString()} SDG, stock ${p.data.q}${p.data.on?'':', hidden'}<button data-edit="${p.id}">Edit</button><button data-del="${p.id}">Delete</button></article>`).join('');
+$('#sf').reset();$('#sf').elements.hero.value='';for(const k in D.settings)$('#sf').elements[k].value=D.settings[k]}
+$('#login').onsubmit=async e=>{e.preventDefault();await api('/api/login',{password:e.target.password.value});e.target.reset();load()};
+$('#find').oninput=orders;
+document.onchange=async e=>{const o=e.target.dataset.order;if(!o)return;try{await api('/api/admin/order',{id:o,status:e.target.value});await load()}catch{const m=$('#msg').textContent;await load();$('#msg').textContent=m}};
+document.onclick=async e=>{const{edit,del}=e.target.dataset;
+if(del&&confirm('Delete this product?')){await api('/api/admin/product',{id:del},'DELETE');load()}
+if(edit){const p=D.products.find(x=>x.id==edit).data,f=$('#pf').elements;id=edit;img=[...p.img];
+const v={en:p.n[0],ar:p.n[1],k:p.k,price:p.p,stock:p.q,sizes:p.sz,colors:p.c,cat:p.cat.split(' '),den:p.d[0],dar:p.d[1]};
+for(const k in v)f[k].value=v[k];f.on.checked=p.on;count();$('#pf').scrollIntoView()}};
+async function up(file,max){const m=await createImageBitmap(file),k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);return(await api('/api/admin/photo',{data:c.toDataURL('image/jpeg',.85)})).url}
+$('#photo').onchange=async e=>{for(const f of e.target.files){img.push(await up(f,1200));count()}};
+$('#herofile').onchange=async e=>{$('#sf').elements.hero.value=await up(e.target.files[0],1600);$('#msg').textContent='Photo uploaded. Press Save settings.'};
+$('#nohero').onclick=()=>{$('#sf').elements.hero.value='';$('#msg').textContent='Press Save settings to remove the photo.'};
+$('#clear').onclick=()=>{img=[];count()};
+$('#pf').onreset=()=>{id=null;img=[];$('#count').textContent=''};
+$('#pf').onsubmit=async e=>{e.preventDefault();await api('/api/admin/product',{...Object.fromEntries(new FormData(e.target)),id,img});e.target.reset();await load();$('#msg').textContent='Product saved.'};
+$('#sf').onsubmit=async e=>{e.preventDefault();await api('/api/admin/settings',Object.fromEntries(new FormData(e.target)));await load();$('#msg').textContent='Settings saved.'};
+$('#out').onclick=async()=>{await api('/api/logout',{});location.reload()};
+load().catch(()=>$('#msg').textContent='');
+</script></body></html>
