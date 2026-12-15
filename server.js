@@ -20,7 +20,7 @@ const STATES=['Khartoum','Al Jazirah','River Nile','Northern','Red Sea','Kassala
 const sessions=new Map(),fails=new Map(),orderLimits=new Map(),photoLimits=new Map();
 const hash=s=>crypto.createHash('sha256').update(String(s)).digest();
 const token=q=>/(?:^|; )s=([a-f0-9]{64})/.exec(q.headers.cookie||'')?.[1];
-const clientIp=q=>{const ip=String(q.headers['cf-connecting-ip']||'').trim();return net.isIP(ip)?ip:(q.socket.remoteAddress||'unknown')};
+const clientIp=q=>{const cf=String(q.headers['cf-connecting-ip']||'').trim();if(net.isIP(cf))return cf;const forwarded=String(q.headers['x-forwarded-for']||'').split(',').map(x=>x.trim()).filter(Boolean);const last=forwarded.at(-1);return last&&net.isIP(last)?last:(q.socket.remoteAddress||'unknown')};
 function trimBuckets(map){const now=Date.now();for(const [k,v] of map)if(v.until<=now)map.delete(k);while(map.size>10000)map.delete(map.keys().next().value)}
 function blocked(map,key,max){const v=map.get(key);return !!v&&v.until>Date.now()&&v.count>=max}
 function recordFailure(map,key,windowMs){const now=Date.now(),v=map.get(key);if(!v||v.until<=now)map.set(key,{count:1,until:now+windowMs});else v.count++;if(map.size>10000)trimBuckets(map)}
