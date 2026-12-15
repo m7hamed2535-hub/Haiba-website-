@@ -374,6 +374,35 @@ footer .btn{background:transparent;color:#fff;border-color:#667995}
  .cart-bump{animation:none}
 }
 
+
+/* HAIBA portrait campaign hero: keep campaign photography separate from product cards */
+.hero.hero-has-image{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:26px;min-height:0;padding:clamp(48px,7vw,88px) clamp(18px,5vw,64px) clamp(56px,8vw,104px);
+ text-align:center;background:radial-gradient(ellipse at 50% 42%,#1d2b49 0%,#14213d 58%,#101b32 100%);
+}
+.hero.hero-has-image::before{content:none}
+.hero.hero-has-image>div{position:relative;z-index:1;width:min(100%,760px);max-width:760px;text-align:center;margin:0 auto}
+.hero.hero-has-image h1{max-width:14ch;margin-inline:auto;font-size:clamp(2rem,5vw,4rem);line-height:1.12;text-shadow:0 5px 28px #050c1c55}
+.hero.hero-has-image p{max-width:48ch;margin:0 auto 18px;color:#f1eee7;font-size:clamp(.92rem,1.4vw,1.08rem)}
+.hero.hero-has-image .solid{margin-top:4px}
+.hero.hero-has-image .heroimg{
+ position:relative;inset:auto;z-index:1;display:block;flex:none;
+ width:min(100%,500px);height:auto;max-height:none;aspect-ratio:4/5;
+ margin:4px auto 0;object-fit:cover;object-position:center 38%;
+ border:1px solid #c6a15b;border-radius:3px;
+ box-shadow:0 28px 78px #050c1c88,0 8px 24px #050c1c55,0 0 0 8px #ffffff08;
+ filter:saturate(.88) contrast(1.05);
+}
+@media(max-width:700px){
+ .hero.hero-has-image{gap:22px;min-height:0;padding:42px 6% 58px}
+ .hero.hero-has-image>div{width:100%}
+ .hero.hero-has-image h1{font-size:clamp(2rem,8vw,2.9rem);max-width:13ch}
+ .hero.hero-has-image p{font-size:.9rem;max-width:34ch}
+ .hero.hero-has-image .heroimg{width:min(100%,430px);aspect-ratio:4/5;object-position:center 36%;margin-top:2px;box-shadow:0 20px 54px #050c1c88,0 0 0 6px #ffffff08}
+}
+@media(prefers-reduced-motion:reduce){.hero.hero-has-image .heroimg{filter:none}}
+
 </style>
 </head>
 <body>
@@ -386,7 +415,7 @@ footer .btn{background:transparent;color:#fff;border-color:#667995}
 <main>
 <section class="hero">
 <div><h1 data-k="h1"></h1><p data-k="sub"></p><a class="btn solid" href="#col" data-k="cta"></a></div>
-<i class="mark" id="crease" role="img" aria-label="HAIBA BRAND logo"></i>
+<i class="mark" id="crease" role="img" aria-label="HAIBA BRAND campaign image"></i>
 </section>
 <section id="col"><h2 data-k="col"></h2><div class="row" id="cats"></div><div class="grid" id="grid"></div></section>
 <section id="look"><h2 data-k="look"></h2><p data-k="news"></p><div class="grid" id="looks"></div></section>
