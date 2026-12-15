@@ -275,6 +275,105 @@ h2 { font-size: clamp(1.65rem, 3.5vw, 2.55rem); line-height: 1.16; }
   .heroimg { width: min(100%, 390px); }
 }
 
+
+/* HAIBA editorial storefront — navy, warm ivory and restrained champagne */
+:root{--bg:#F7F5F0;--fg:#14213D;--mut:#586477;--gold:#C6A15B;--navy:#14213D;--pale:#F1EEE7;--line:#E5DFD3;color-scheme:light}
+html,body{background:#F7F5F0;color:#14213D}
+body{font-size:14.5px;line-height:1.68}
+header{background:#14213D;color:#FAF8F3;padding:10px clamp(16px,4vw,64px);gap:10px;box-shadow:0 5px 22px #101b3220}
+header .logo{font-size:.82rem;letter-spacing:.12em}
+.brand-logo-img{width:26px;height:26px;background:transparent;border-radius:0}
+header button{font-size:.82rem;padding:7px 12px;min-height:38px}
+nav{gap:clamp(12px,2vw,24px)}
+nav a{font-size:.76rem;letter-spacing:.025em}
+.hero{background:#101B32;color:#fff;min-height:65vh;padding:clamp(44px,7vw,82px) clamp(20px,7vw,96px);gap:26px}
+.hero h1{font-size:clamp(2.35rem,6.2vw,4.6rem);line-height:1.08;max-width:12ch}
+.hero p{font-size:.96rem;line-height:1.75;max-width:43ch}
+.hero .solid{background:#C6A15B;color:#14213D;border-color:#C6A15B}
+.hero .solid:hover{background:#E1C78F}
+.hero.hero-has-image{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:start;isolation:isolate;position:relative;min-height:min(78svh,760px);padding:clamp(56px,8vw,112px) clamp(22px,8vw,110px);overflow:hidden}
+.hero.hero-has-image::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d1729dc 0%,#12203ab8 42%,#14213d42 100%)}
+.hero.hero-has-image>div{position:relative;z-index:2;max-width:620px;text-align:start}
+.hero.hero-has-image h1{font-size:clamp(2.5rem,6.6vw,5.1rem);max-width:11ch;text-shadow:0 3px 28px #07101f65}
+.hero.hero-has-image p{color:#F4F0E8;max-width:38ch}
+.heroimg{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 44%;border:0;border-radius:0;box-shadow:none;filter:saturate(.83) contrast(1.04)}
+.hero .mark{width:min(100%,360px)}
+section{padding:clamp(48px,7vw,84px) clamp(18px,5vw,76px)}
+section:nth-of-type(even):not(.hero){background:#F1EEE7}
+#col h2,#look h2,#about h2{font-size:clamp(1.7rem,3vw,2.5rem);color:#14213D}
+#cats{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 12px;margin:10px 0 20px;scrollbar-width:thin}
+#cats button{flex:0 0 auto;background:transparent;color:#14213D;border:1px solid #D3C7AF;padding:9px 15px;min-height:42px;font-size:.86rem}
+#cats button[aria-pressed=true]{background:#14213D;border-color:#14213D;color:#fff}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(14px,2.4vw,28px)}
+.product-card{padding:0 0 14px;background:#FFFEFC;border:1px solid #E7E1D6;box-shadow:0 4px 18px #14213d08;overflow:hidden;cursor:pointer}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #14213d14;border-color:#D4C7AE}
+.product-media{position:relative;overflow:hidden;background:#EAE6DE}
+.product-media .ph{aspect-ratio:4/5;border-radius:0;background:#EAE6DE}
+.product-media .ph img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover .product-media .ph img{transform:scale(1.045)}
+.product-edition{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:#F7F5F0E8;color:#14213D;padding:5px 8px;font-size:.62rem;letter-spacing:.12em;font-weight:800}
+.product-info{padding:13px 14px 0}
+.product-heading{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.product-heading h3{font-size:.94rem;font-weight:700;line-height:1.45;margin:0;color:#14213D;padding:0}
+.product-heading strong{font-size:.86rem;white-space:nowrap;color:#8B6A32}
+.product-open{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:8px 0 2px;border:0;border-top:1px solid #E9E2D6;background:transparent;color:#14213D;font-size:.78rem;min-height:36px;text-align:start}
+.product-open:hover{background:transparent;color:#8B6A32}
+.card h3{font-size:.94rem}
+.ph{background:#EAE6DE}
+.row button,.btn{border-radius:2px}
+button,.btn{border:1px solid #C6A15B;color:#14213D;background:#fff;font-weight:700}
+button:hover,[aria-pressed=true],.solid{background:#14213D;color:#fff;border-color:#14213D}
+dialog{background:#F9F7F2;color:#14213D;border:1px solid #D8D0C1;border-radius:4px;box-shadow:0 24px 80px #0b142655}
+#pd{width:min(540px,94vw)}
+#bag{position:fixed;inset-block:0;inset-inline-end:0;inset-inline-start:auto;margin:0;width:min(450px,94vw);height:100dvh;max-height:100dvh;border-radius:0;border:0;border-inline-start:1px solid #DED5C6;padding:22px 20px;overflow-y:auto}
+#bag[open]{animation:bagIn .34s cubic-bezier(.2,.75,.25,1)}
+@keyframes bagIn{from{opacity:.7;translate:28px 0}to{opacity:1;translate:0 0}}
+:dir(rtl) #bag[open]{animation-name:bagInRtl}
+@keyframes bagInRtl{from{opacity:.7;translate:-28px 0}to{opacity:1;translate:0 0}}
+#bag::backdrop{background:#0D17299c;backdrop-filter:blur(3px)}
+#bag h2{font-size:1.65rem}
+#bag .line .ph{aspect-ratio:3/4}
+#go{background:#14213D;color:#fff;border-color:#14213D;min-height:50px;font-size:.83rem}
+#toast{z-index:20;background:#14213D;color:#fff;border-top:2px solid #C6A15B;box-shadow:0 -8px 30px #0d172944;transform:translateY(110%);opacity:0;transition:transform .3s ease,opacity .3s ease}
+#toast.toast-show{transform:translateY(0);opacity:1}
+.cart-bump{animation:cartBump .42s ease}
+@keyframes cartBump{0%,100%{transform:scale(1)}45%{transform:scale(1.12);background:#C6A15B;color:#14213D}}
+footer{background:#101B32;color:#fff;border-top:3px solid #C6A15B}
+footer p{color:#DCE2EB}
+footer .btn{background:transparent;color:#fff;border-color:#667995}
+@media(max-width:700px){
+ header{padding:9px 4%;gap:7px}
+ header .logo{font-size:.72rem;letter-spacing:.075em;gap:6px}
+ .brand-logo-img{width:22px;height:22px}
+ header button{font-size:.76rem;padding:5px 8px;min-height:36px}
+ nav{gap:clamp(10px,3vw,18px);padding:2px 0 5px}
+ nav a{font-size:.73rem;min-height:38px}
+ .hero{min-height:58vh;padding:44px 6%}
+ .hero h1{font-size:clamp(2.15rem,8.5vw,3.25rem)}
+ .hero.hero-has-image{min-height:78svh;padding:48px 7%;justify-items:center;text-align:center}
+ .hero.hero-has-image>div{max-width:100%;text-align:center}
+ .hero.hero-has-image h1{font-size:clamp(2.15rem,8.5vw,3.3rem);max-width:12ch;margin-inline:auto}
+ .hero.hero-has-image p{font-size:.88rem;margin-inline:auto}
+ .heroimg{object-position:center 42%}
+ section{padding:44px 5%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .product-info{padding:11px 10px 0}
+ .product-heading{display:block}
+ .product-heading strong{display:block;margin-top:3px}
+ .product-heading h3{font-size:.86rem}
+ .product-open{font-size:.74rem;margin-top:9px}
+ #cats button{font-size:.8rem;padding:8px 12px;min-height:40px}
+ .card{padding-bottom:10px}
+ #bag{width:min(100vw,430px);padding:18px 16px}
+}
+@media(min-width:701px){.hero.hero-has-image{min-height:min(82svh,820px)}}
+@media(prefers-reduced-motion:reduce){
+ #toast{transition:none}
+ #bag[open]{animation:none}
+ .product-card,.product-media .ph img{transition:none}
+ .cart-bump{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -319,7 +418,7 @@ const Z="Khartoum (with Omdurman and Bahri):الخرطوم (تشمل أم درم
 const C={ivory:["#f1ebdf","Ivory","عاجي"],black:["#191919","Black","أسود"],char:["#46464a","Charcoal","فحمي"],sand:["#9c8260","Sand","رملي"],navy:["#222c48","Navy","كحلي"]};
 // shape: s shirt, t trousers, o outfit. img: add photo addresses to replace the drawn placeholder.
 let P={};
-const T={col:["Collection","المجموعة"],look:["The Haiba Lookbook","لوك بوك هيبة"],about:["About","من نحن"],cart:["Cart","السلة"],h1:["Cut sharp. Worn quietly.","قَصّة دقيقة. أناقة هادئة."],sub:["Classic shirts and trousers for men.","قمصان وبناطيل كلاسيكية للرجال."],cta:["Discover the Collection","اكتشف المجموعة"],all:["All","الكل"],shirts:["Classic Shirts","قمصان كلاسيكية"],formal:["Formal Trousers","بناطيل رسمية"],casual:["Casual Classic","كلاسيك كاجوال"],outfits:["Complete Outfits","أطقم كاملة"],new:["New Arrivals","وصل حديثًا"],best:["Best Sellers","الأكثر مبيعًا"],sample:["Sample products and prices for preview.","منتجات وأسعار تجريبية للمعاينة."],news:["New collection announcements appear here.","تظهر هنا إعلانات المجموعات الجديدة."],size:["Size","المقاس"],color:["Color","اللون"],qty:["Quantity","الكمية"],price:["Price","السعر"],isub:["Item subtotal","مجموع الصنف"],stock:["In stock","المتوفر"],out:["No more available","لا توجد كمية إضافية"],choose:["Choose a size","اختر المقاس"],add:["Add to cart","أضف إلى السلة"],added:["Added to your cart","أضيف إلى سلتك"],view:["View cart","عرض السلة"],full:["Full view","عرض كامل"],detail:["Close up","عرض مقرّب"],close:["Close","إغلاق"],remove:["Remove","حذف"],empty:["Your cart is empty. Add a piece from the collection.","سلتك فارغة. أضف قطعة من المجموعة."],cname:["Customer name","اسم العميل"],notes:["Customer notes (optional)","ملاحظات (اختياري)"],head:["NEW CUSTOMER ORDER","طلب عميل جديد"],details:["Order details","تفاصيل الطلب"],items:["Total items","عدد القطع"],subt:["Product subtotal","مجموع المنتجات"],fee:["Delivery fee","رسوم التوصيل"],tbc:["Choose your state","اختر ولايتك"],disc:["Discount","الخصم"],total:["FINAL TOTAL","الإجمالي النهائي"],pre:["FINAL TOTAL before delivery","الإجمالي قبل التوصيل"],wa:["COMPLETE YOUR ORDER ON WHATSAPP","أكمل طلبك عبر واتساب"],warn:["Your order is not confirmed or paid yet. Send the message, then wait for HAIBA BRAND to reply.","لم يتم تأكيد طلبك أو دفعه بعد. أرسل الرسالة وانتظر رد HAIBA BRAND."],need:["Enter your name, state and delivery area to continue.","أدخل اسمك والولاية ومكان الاستلام للمتابعة."],city:["State","الولاية"],area:["City, area and landmark","المدينة والحي وأقرب معلم"],pick:["Choose your state","اختر ولايتك"],loc:["Delivery place","مكان الاستلام"],story:["HAIBA BRAND makes classic menswear, with trousers at its heart: clean lines, considered fits and pieces made to be worn often.","تقدم HAIBA BRAND الأزياء الرجالية الكلاسيكية، وفي مقدمتها البناطيل: خطوط نظيفة وقصّات مدروسة وقطع تُلبس كثيرًا."],contact:["Contact us on WhatsApp and social media.","تواصل معنا عبر واتساب ووسائل التواصل."]};
+const T={col:["Collection","المجموعة"],look:["The Haiba Lookbook","لوك بوك هيبة"],about:["About","من نحن"],cart:["Cart","السلة"],viewpiece:["View piece","شاهد القطعة"],h1:["Cut sharp. Worn quietly.","قَصّة دقيقة. أناقة هادئة."],sub:["Classic shirts and trousers for men.","قمصان وبناطيل كلاسيكية للرجال."],cta:["Discover the Collection","اكتشف المجموعة"],all:["All","الكل"],shirts:["Classic Shirts","قمصان كلاسيكية"],formal:["Formal Trousers","بناطيل رسمية"],casual:["Casual Classic","كلاسيك كاجوال"],outfits:["Complete Outfits","أطقم كاملة"],new:["New Arrivals","وصل حديثًا"],best:["Best Sellers","الأكثر مبيعًا"],sample:["Sample products and prices for preview.","منتجات وأسعار تجريبية للمعاينة."],news:["New collection announcements appear here.","تظهر هنا إعلانات المجموعات الجديدة."],size:["Size","المقاس"],color:["Color","اللون"],qty:["Quantity","الكمية"],price:["Price","السعر"],isub:["Item subtotal","مجموع الصنف"],stock:["In stock","المتوفر"],out:["No more available","لا توجد كمية إضافية"],choose:["Choose a size","اختر المقاس"],add:["Add to cart","أضف إلى السلة"],added:["Added to your cart","أضيف إلى سلتك"],view:["View cart","عرض السلة"],full:["Full view","عرض كامل"],detail:["Close up","عرض مقرّب"],close:["Close","إغلاق"],remove:["Remove","حذف"],empty:["Your cart is empty. Add a piece from the collection.","سلتك فارغة. أضف قطعة من المجموعة."],cname:["Customer name","اسم العميل"],notes:["Customer notes (optional)","ملاحظات (اختياري)"],head:["NEW CUSTOMER ORDER","طلب عميل جديد"],details:["Order details","تفاصيل الطلب"],items:["Total items","عدد القطع"],subt:["Product subtotal","مجموع المنتجات"],fee:["Delivery fee","رسوم التوصيل"],tbc:["Choose your state","اختر ولايتك"],disc:["Discount","الخصم"],total:["FINAL TOTAL","الإجمالي النهائي"],pre:["FINAL TOTAL before delivery","الإجمالي قبل التوصيل"],wa:["COMPLETE YOUR ORDER ON WHATSAPP","أكمل طلبك عبر واتساب"],warn:["Your order is not confirmed or paid yet. Send the message, then wait for HAIBA BRAND to reply.","لم يتم تأكيد طلبك أو دفعه بعد. أرسل الرسالة وانتظر رد HAIBA BRAND."],need:["Enter your name, state and delivery area to continue.","أدخل اسمك والولاية ومكان الاستلام للمتابعة."],city:["State","الولاية"],area:["City, area and landmark","المدينة والحي وأقرب معلم"],pick:["Choose your state","اختر ولايتك"],loc:["Delivery place","مكان الاستلام"],story:["HAIBA BRAND makes classic menswear, with trousers at its heart: clean lines, considered fits and pieces made to be worn often.","تقدم HAIBA BRAND الأزياء الرجالية الكلاسيكية، وفي مقدمتها البناطيل: خطوط نظيفة وقصّات مدروسة وقطع تُلبس كثيرًا."],contact:["Contact us on WhatsApp and social media.","تواصل معنا عبر واتساب ووسائل التواصل."]};
 const FAQ=[[["Frequently asked questions","الأسئلة الشائعة"],["How do I order? Add pieces to your cart, then send the order on WhatsApp.","كيف أطلب؟ أضف القطع إلى السلة ثم أرسل الطلب عبر واتساب."]],[["Shipping and delivery","الشحن والتوصيل"],["We deliver to all states of Sudan. Your cart shows the fee.","نوصل إلى جميع ولايات السودان، وتظهر الرسوم في السلة."]],[["Returns and exchanges","الإرجاع والاستبدال"],["Ask us about our exchange conditions before ordering.","اسألنا عن شروط الاستبدال قبل الطلب."]],[["Privacy policy","سياسة الخصوصية"],["When you tap the order button, your name, delivery place, notes and cart are saved by HAIBA BRAND and added to your WhatsApp message.","عند الضغط على زر الطلب، تحفظ HAIBA BRAND اسمك ومكان الاستلام وملاحظاتك وسلتك، وتضيفها إلى رسالة واتساب."]],[["Terms and conditions","الشروط والأحكام"],["An order is final only after HAIBA BRAND confirms it.","لا يُعد الطلب نهائيًا إلا بعد تأكيده من HAIBA BRAND."]]];
 const $=s=>document.querySelector(s),t=k=>T[k][L],m=v=>v.toLocaleString("en-US")+(L?" ج.س":" SDG");
 let L=0,cart=[],cat="all",sel;
@@ -327,12 +426,31 @@ try{L=+localStorage.lang||0;cart=JSON.parse(localStorage.cart||"[]")}catch(e){}
 const art=(p,c,i=0)=>p.img.length?`<img src="${p.img[i]||p.img[0]}" alt="${p.n[L]}" loading="lazy" decoding="async">`:p.k=="o"?`<i class="g s" style="inset:7% 24% 51%"></i><i class="g t" style="inset:50% 29% 5%"></i>`:`<i class="g ${p.k}"></i>`;
 const frame=(p,c,i)=>`<span class="ph" style="--c:${C[c][0]}" role="img" aria-label="${p.n[L]}, ${C[c][L+1]}">${art(p,c,i)}</span>`;
 const left=id=>P[id].q-cart.reduce((a,x)=>a+(x.id==id?x.q:0),0);
+function animateToCart(){
+ const source=$("#pd .ph"),target=document.querySelector('header [data-a="cart"]');
+ if(!source||!target)return;
+ target.classList.remove("cart-bump");
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){target.classList.add("cart-bump");setTimeout(()=>target.classList.remove("cart-bump"),420);return}
+ const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+ const ghost=source.cloneNode(true);
+ ghost.setAttribute("aria-hidden","true");
+ Object.assign(ghost.style,{position:"fixed",left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",margin:"0",zIndex:"10000",pointerEvents:"none",transformOrigin:"center center",transition:"transform .72s cubic-bezier(.2,.78,.22,1), opacity .72s ease, border-radius .72s ease",boxShadow:"0 12px 35px #0b142655"});
+ document.body.appendChild(ghost);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ requestAnimationFrame(()=>{ghost.style.transform=`translate(${dx}px,${dy}px) scale(.12)`;ghost.style.opacity=".18";ghost.style.borderRadius="50%"});
+ target.classList.add("cart-bump");
+ setTimeout(()=>{ghost.remove();target.classList.remove("cart-bump")},760);
+}
 function page(){
 const h=document.documentElement;h.lang=L?"ar":"en";h.dir=L?"rtl":"ltr";
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
 $("#lang").textContent=L?"English":"العربية";
 $("#cats").innerHTML=["all","shirts","formal","casual","outfits","new","best"].map(k=>`<button data-a="cat:${k}" aria-pressed="${k==cat}">${t(k)}</button>`).join("");
-$("#grid").innerHTML=Object.entries(P).map(([i,p])=>cat=="all"||p.cat.includes(cat)?`<article class="card" tabindex="0" data-a="open:${i}">${frame(p,p.c[0])}<h3>${p.n[L]}</h3><div>${m(p.p)}</div></article>`:"").join("");
+$("#grid").innerHTML=Object.entries(P).map(([i,p])=>cat=="all"||p.cat.includes(cat)?`<article class="card product-card" tabindex="0" data-a="open:${i}">
+  <div class="product-media">${frame(p,p.c[0])}<span class="product-edition">HAIBA / ESSENTIAL</span></div>
+  <div class="product-info"><div class="product-heading"><h3>${p.n[L]}</h3><strong>${m(p.p)}</strong></div>
+  <button class="product-open" type="button" data-a="open:${i}">${t("viewpiece")} <span aria-hidden="true">↗</span></button></div>
+</article>`:"").join("");
 if(!Object.keys(P).length)$("#grid").innerHTML=`<p>${L?"المنتجات الجديدة قريبًا.":"New products are coming soon."}</p>`;
 $("#looks").innerHTML=Object.entries(P).slice(0,3).map(([i,p])=>`<article class="card" tabindex="0" data-a="open:${i}">${frame(p,p.c[0])}<h3>${p.n[L]}</h3></article>`).join("");
 $("#faq").innerHTML=FAQ.map(f=>`<details><summary>${f[0][L]}</summary><p>${f[1][L]}</p></details>`).join("");
@@ -387,10 +505,11 @@ if(a=="view"){sel.v=+v;product()}
 if(a=="step"){sel.q=Math.max(1,Math.min(left(sel.id),sel.q+ +v));product()}
 if(a=="add"){
 const q=Math.min(sel.q,left(sel.id)),x=cart.find(x=>x.id==sel.id&&x.s==sel.s&&x.c==sel.c);
+animateToCart();
 x?x.q+=q:cart.push({id:sel.id,s:sel.s,c:sel.c,q});
 $("#pd").close();bag();
-$("#count").animate([{fontSize:"2em"},{fontSize:"1em"}],500);
-$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,5000);
+$("#toast").hidden=false;$("#toast").classList.remove("toast-show");requestAnimationFrame(()=>$("#toast").classList.add("toast-show"));
+clearTimeout(timer);timer=setTimeout(()=>{$("#toast").hidden=true;$("#toast").classList.remove("toast-show")},4200);
 }
 if(a=="qty"){const x=cart[v];if(d=="0")x.q=0;else if(d<0||left(x.id)>0)x.q+=+d;cart=cart.filter(x=>x.q>0);bag()}
 });
@@ -409,9 +528,9 @@ document.addEventListener("pointermove",e=>{
 if(calm||e.pointerType!="mouse")return;
 document.querySelectorAll(".card").forEach(c=>{const r=c.getBoundingClientRect(),on=c.contains(e.target);c.style.transform=on?`perspective(700px) rotateY(${(e.clientX-r.left)/r.width*8-4}deg) rotateX(${4-(e.clientY-r.top)/r.height*8}deg)`:""});
 });
-addEventListener("scroll",()=>{if(!calm)$("#crease").style.transform=`translateY(${Math.min(scrollY,600)*.12}px)`},{passive:true});
+addEventListener("scroll",()=>{const mark=$("#crease");if(!calm&&mark&&!mark.classList.contains("heroimg"))mark.style.transform=`translateY(${Math.min(scrollY,600)*.12}px)`},{passive:true});
 fetch("/api/shop").then(r=>r.json()).then(d=>{P=d.products;CFG.wa=d.settings.wa;Z.forEach((z,i)=>z[2]=i?d.settings.feeOther:d.settings.feeK);if(d.settings.logo){document.querySelectorAll(".logo").forEach(el=>{const im=document.createElement("img");im.className="brand-logo-img";im.src=d.settings.logo;im.alt="HAIBA BRAND logo";el.prepend(im)})}cart=cart.filter(x=>P[x.id]);page();
-if(d.settings.hero)$("#crease").outerHTML=`<img id="crease" class="heroimg" src="${d.settings.hero}" alt="HAIBA BRAND">`}).catch(()=>document.querySelector("main").insertAdjacentHTML("afterbegin",'<p role="alert" style="padding:24px">Could not load the store. Please reload. تعذر تحميل المتجر، أعد المحاولة.</p>'));
+if(d.settings.hero){$(".hero").classList.add("hero-has-image");$("#crease").outerHTML=`<img id="crease" class="heroimg" src="${d.settings.hero}" alt="HAIBA BRAND campaign image">`}}).catch(()=>document.querySelector("main").insertAdjacentHTML("afterbegin",'<p role="alert" style="padding:24px">Could not load the store. Please reload. تعذر تحميل المتجر، أعد المحاولة.</p>'));
 </script>
 </body>
 </html>
