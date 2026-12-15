@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HAIBA BRAND</title>
 <meta name="claude:search" content="Storefront for HAIBA BRAND, a classic menswear label selling shirts and trousers. Visitors browse in English or Arabic, pick size and color, fill a cart and send the order on WhatsApp. Ivory, black and champagne gold design with sample products.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F0E8;--fg:#111111;--mut:#333333;--gold:#C5A46D;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111111;--fg:#F5F0E8;--mut:#c9c4ba;color-scheme:dark}}
@@ -129,11 +129,68 @@ footer a:hover{color:#DCE8E3}
  :root:not([data-theme=light]){--bg:#F8F9F7;--fg:#263B38;--mut:#52645F;color-scheme:light}
 }
 
+
+/* HAIBA premium navy & white design system */
+:root{--bg:#FFFFFF;--fg:#14213D;--mut:#64748B;--gold:#C6A15B;--navy:#14213D;--navy-2:#20365C;--pale:#F3F6FA;--line:#E2E8F0;--white:#FFFFFF;color-scheme:light}
+html,body{background:#fff;color:#14213D;color-scheme:light}
+body{font-family:Manrope,Tajawal,sans-serif;font-size:15px;line-height:1.75;letter-spacing:.005em}
+body::before{background:#14213D}
+h1,h2,h3,.logo{font-family:"Playfair Display",Tajawal,serif;font-weight:600;letter-spacing:-.025em}
+h1{font-size:clamp(3rem,8vw,6.2rem);line-height:1.04}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-family:Manrope,Tajawal,sans-serif;letter-spacing:-.015em}
+header{background:#14213D;color:#fff;padding:14px clamp(18px,5vw,76px);gap:16px;box-shadow:0 8px 28px #14213d18}
+.logo{font-family:Manrope,Tajawal,sans-serif;font-size:1rem;font-weight:800;letter-spacing:.16em;display:flex;align-items:center;gap:10px;min-width:0}
+.logo .mark{display:none}
+.brand-logo-img{width:34px;height:34px;object-fit:contain;border-radius:3px;background:#fff;flex:none}
+nav{gap:clamp(14px,2.6vw,30px);align-items:center}
+nav a{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:.88}
+nav a:hover{color:#D9C18E;opacity:1}
+header button,.hero button,.hero .btn{border:1px solid #D9C18E;color:#fff;background:transparent;border-radius:2px;font-weight:700;min-height:42px}
+header button:hover,.hero button:hover,.hero .btn:hover{background:#D9C18E;color:#14213D}
+.hero{background:linear-gradient(115deg,#101B32 0%,#14213D 58%,#263D64 100%);color:#fff;min-height:72vh;padding:clamp(60px,9vw,120px) clamp(20px,7vw,100px);position:relative}
+.hero p{max-width:48ch;color:#D9E1ED;font-size:1.05rem}
+.hero .solid{background:#C6A15B;color:#14213D;border-color:#C6A15B}
+.hero .solid:hover{background:#E0C58C}
+#crease{filter:drop-shadow(0 18px 30px #0004)}
+section{padding:clamp(56px,8vw,104px) clamp(20px,6vw,88px)}
+section:nth-of-type(even):not(.hero){background:#F3F6FA}
+#col h2,#look h2,#about h2{color:#14213D}
+.row{gap:10px}
+.row button,.btn{border-radius:2px}
+button,.btn{border:1px solid #C6A15B;color:#14213D;background:#fff;font-weight:700;padding:10px 18px}
+button:hover,[aria-pressed=true],.solid{background:#14213D;color:#fff;border-color:#14213D}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(18px,3vw,32px)}
+.card{background:#fff;border:1px solid #E8EDF3;padding:0 0 14px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 38px #14213d12;border-color:#D4DCE8}
+.card h3{font-size:1rem;font-weight:700;padding:0 14px;margin-top:15px;color:#14213D}
+.card>div:not(.ph){padding-inline:14px;color:#52627A;font-weight:700}
+.ph{background:#EEF2F7}
+.dot{border-color:#94A3B8}
+dialog{background:#fff;color:#14213D;border:1px solid #D8E0EA;border-radius:5px;box-shadow:0 24px 80px #14213d30}
+dialog::backdrop{background:#0B1426B8;backdrop-filter:blur(4px)}
+input,textarea,select{background:#fff;color:#14213D;border:1px solid #CBD5E1;border-radius:3px;min-height:46px}
+input:focus,textarea:focus,select:focus{outline:2px solid #355786;outline-offset:1px;border-color:#355786}
+.line{border-color:#E2E8F0}
+#go{background:#14213D;color:#fff;border-color:#14213D;min-height:52px;letter-spacing:.04em}
+#go:hover{background:#263D64}
+#toast{background:#14213D;color:#fff}
+details{border-color:#E2E8F0}
+details summary{color:#14213D;font-weight:700}
+footer{background:#101B32;color:#fff;border-top:3px solid #C6A15B;padding:52px clamp(20px,6vw,88px)}
+footer .logo{color:#fff}
+footer p{color:#D5DFEB}
+footer .btn{background:transparent;color:#fff;border-color:#667995}
+footer .btn:hover{background:#C6A15B;color:#14213D;border-color:#C6A15B}
+:focus-visible{outline:3px solid #C6A15B;outline-offset:3px}
+@media(max-width:700px){header{padding:12px 4%;gap:10px}.logo{font-size:.86rem;letter-spacing:.11em}nav{gap:14px;overflow-x:auto;white-space:nowrap;padding:4px 0 7px}nav a{font-size:.72rem}.hero{min-height:64vh;padding:56px 6%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}section{padding:54px 5%}.card h3{font-size:.9rem}.card{padding-bottom:10px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:light}}
+
 </style>
 </head>
 <body>
 <header>
-<div class="logo"><i class="mark" aria-hidden="true"></i> HAIBA BRAND</div>
+<div class="logo"><i class="mark" aria-hidden="true"></i><span>HAIBA BRAND</span></div>
 <nav><a href="#col" data-k="col"></a><a href="#look" data-k="look"></a><a href="#about" data-k="about"></a></nav>
 <button data-a="lang" id="lang"></button>
 <button data-a="cart"><span data-k="cart"></span> <b id="count">0</b></button>
@@ -147,7 +204,7 @@ footer a:hover{color:#DCE8E3}
 <section id="look"><h2 data-k="look"></h2><p data-k="news"></p><div class="grid" id="looks"></div></section>
 <section id="about"><h2 data-k="about"></h2><p data-k="story" style="max-width:60ch"></p><div id="faq"></div></section>
 </main>
-<footer><div class="logo"><i class="mark" aria-hidden="true"></i> HAIBA BRAND</div><p data-k="contact"></p><div class="row" id="links"></div></footer>
+<footer><div class="logo"><i class="mark" aria-hidden="true"></i><span>HAIBA BRAND</span></div><p data-k="contact"></p><div class="row" id="links"></div></footer>
 <dialog id="pd"></dialog>
 <dialog id="bag">
 <button data-a="close" data-k="close"></button>
@@ -264,7 +321,7 @@ if(calm||e.pointerType!="mouse")return;
 document.querySelectorAll(".card").forEach(c=>{const r=c.getBoundingClientRect(),on=c.contains(e.target);c.style.transform=on?`perspective(700px) rotateY(${(e.clientX-r.left)/r.width*8-4}deg) rotateX(${4-(e.clientY-r.top)/r.height*8}deg)`:""});
 });
 addEventListener("scroll",()=>{if(!calm)$("#crease").style.transform=`translateY(${Math.min(scrollY,600)*.12}px)`},{passive:true});
-fetch("/api/shop").then(r=>r.json()).then(d=>{P=d.products;CFG.wa=d.settings.wa;Z.forEach((z,i)=>z[2]=i?d.settings.feeOther:d.settings.feeK);cart=cart.filter(x=>P[x.id]);page();
+fetch("/api/shop").then(r=>r.json()).then(d=>{P=d.products;CFG.wa=d.settings.wa;Z.forEach((z,i)=>z[2]=i?d.settings.feeOther:d.settings.feeK);if(d.settings.logo){document.querySelectorAll(".logo").forEach(el=>{const im=document.createElement("img");im.className="brand-logo-img";im.src=d.settings.logo;im.alt="HAIBA BRAND logo";el.prepend(im)})}cart=cart.filter(x=>P[x.id]);page();
 if(d.settings.hero)$("#crease").outerHTML=`<img id="crease" class="heroimg" src="${d.settings.hero}" alt="HAIBA BRAND">`}).catch(()=>document.querySelector("main").insertAdjacentHTML("afterbegin",'<p role="alert" style="padding:24px">Could not load the store. Please reload. تعذر تحميل المتجر، أعد المحاولة.</p>'));
 </script>
 </body>
