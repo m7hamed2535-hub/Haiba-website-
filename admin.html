@@ -5,6 +5,28 @@ h2{border-bottom:2px solid #C5A46D}
 input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid #777}
 input[type=checkbox]{width:auto}button{background:#111;color:#F5F0E8}
 article{background:#fff;color:#111;padding:12px;margin:8px 0}[hidden]{display:none!important}#msg:not(:empty){position:sticky;top:0;background:#111;color:#fff;padding:10px}
+
+:root{color-scheme:light;--bg:#F8F9F7;--petrol:#174A45;--sage:#DCE8E3;--deep:#263B38;--beige:#C5A77B}
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:820px;padding:clamp(16px,4vw,32px);background:var(--bg);color:var(--deep)}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);letter-spacing:-.03em;color:var(--petrol);margin:8px 0 22px}
+h2{margin-top:32px;padding:0 0 10px;border-bottom:2px solid var(--beige);color:var(--petrol);font-size:1.35rem}
+p{color:#52645F}
+label{display:block;font-weight:600;margin:12px 0;color:var(--deep)}
+input,select,button{font:inherit;width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;margin:5px 0;border:1px solid #b8c9c1;border-radius:4px;background:#fff;color:var(--deep)}
+input:focus,select:focus{outline:2px solid var(--petrol);outline-offset:1px}
+input[type=checkbox]{width:auto;min-height:auto;accent-color:var(--petrol)}
+button{background:var(--petrol);color:#fff;border:1px solid var(--petrol);font-weight:650;cursor:pointer;transition:background .2s}
+button:hover{background:#103a36}
+button[type=reset]{background:transparent;color:var(--petrol)}
+article{background:#fff;color:var(--deep);padding:16px;margin:12px 0;border:1px solid #d7e2dd;border-radius:5px;box-shadow:0 4px 14px #173b3509}
+article button{width:auto;min-width:96px;margin-inline-end:8px}
+#msg:not(:empty){position:sticky;top:8px;z-index:3;background:var(--petrol);color:#fff;padding:12px 14px;border-radius:4px;box-shadow:0 4px 16px #173b3525}
+#login{max-width:480px;background:#fff;padding:20px;border:1px solid #d7e2dd;border-radius:6px}
+#app{padding-bottom:40px}
+#stats{background:var(--sage);padding:12px 14px;border-radius:4px;color:var(--deep)}
+@media(max-width:520px){body{padding:14px}article button{width:100%;margin:5px 0}}
+
 </style></head><body>
 <h1>HAIBA BRAND owner</h1><p id="msg" role="alert"></p>
 <form id="login"><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button>Log in</button></form>
