@@ -67,6 +67,68 @@ select{font:inherit;color:inherit}
 .card .ph>*{transition:transform .8s ease}.card:hover .ph>*{transform:scale(1.05)}
 .card h3{transition:color .3s}.card:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
 @supports(animation-timeline:view()){section h2{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+
+/* HAIBA BRAND — Modern Classic visual system */
+:root{
+ --bg:#F8F9F7;--fg:#263B38;--mut:#52645F;--gold:#C5A77B;
+ --petrol:#174A45;--sage:#DCE8E3;--deep:#263B38;
+ color-scheme:light;
+}
+html{background:#F8F9F7;color-scheme:light}
+body{background:var(--bg);color:var(--deep);letter-spacing:.005em}
+body::before{background:var(--petrol)}
+h1,h2,h3,.logo{color:inherit}
+h1{letter-spacing:-.035em}
+h2{letter-spacing:-.02em}
+a{transition:color .2s ease}
+a:hover{color:var(--petrol)}
+button,.btn{border:1px solid var(--petrol);border-radius:3px;color:var(--petrol);background:transparent;font-weight:600;min-height:42px}
+button:hover,[aria-pressed=true],.solid{background:var(--petrol);border-color:var(--petrol);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--petrol);color:#F8F9F7;box-shadow:0 5px 22px #173b3520;padding-block:14px}
+header .logo{color:#F8F9F7;letter-spacing:.16em}
+nav{gap:clamp(12px,2.5vw,24px);align-items:center}
+nav a{font-size:.95rem;opacity:.9}
+nav a:hover{color:#DCE8E3;opacity:1}
+.hero{background:linear-gradient(115deg,#174A45 0%,#203F3B 62%,#263B38 100%);color:#F8F9F7;position:relative}
+.hero h1{max-width:12ch;font-size:clamp(3.2rem,9vw,6.5rem)}
+.hero .btn,.hero button{border-color:#DCE8E3;color:#F8F9F7}
+.hero .btn:hover,.hero button:hover{background:#DCE8E3;color:#174A45}
+section{padding-block:clamp(48px,7vw,88px)}
+section:nth-of-type(even):not(.hero){background:#F0F5F2}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:clamp(18px,3vw,30px)}
+.card{border-radius:3px;overflow:hidden}
+.card:hover{transform:translateY(-3px);transition:transform .22s ease}
+.card h3{font-family:Tajawal,sans-serif;font-weight:700;font-size:1.12rem;color:var(--deep);margin-top:13px}
+.card .ph{background:var(--sage);border-radius:2px}
+.ph{background:var(--sage)}
+.ph img{transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.035)}
+.dot{border-color:#9aaca5}
+dialog{border:1px solid #cbd9d3;border-radius:6px;box-shadow:0 24px 80px #102a2530}
+dialog::backdrop{background:#102a25a8;backdrop-filter:blur(3px)}
+input,textarea,select{border:1px solid #b8c9c1;border-radius:3px;background:#fff;color:var(--deep);min-height:44px}
+input:focus,textarea:focus,select:focus{outline:2px solid #174A45;outline-offset:1px;border-color:#174A45}
+.line{border-color:#d4e1db}
+#go{background:var(--petrol);color:#fff;border-color:var(--petrol);min-height:50px}
+#go:hover{background:#103a36}
+#toast{background:var(--petrol);color:#fff}
+details{border-color:#cbd9d3}
+details summary{cursor:pointer;font-weight:700;color:var(--petrol)}
+footer{background:#263B38;color:#F8F9F7;border-top:5px solid #174A45}
+footer a:hover{color:#DCE8E3}
+@media(max-width:520px){
+ header{padding-inline:4%;gap:10px}
+ nav{gap:14px;overflow-x:auto;white-space:nowrap;padding:3px 0 5px}
+ nav a{font-size:.9rem}
+ .hero{min-height:66vh;padding-block:52px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ section,footer{padding-inline:5%}
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]){--bg:#F8F9F7;--fg:#263B38;--mut:#52645F;color-scheme:light}
+}
+
 </style>
 </head>
 <body>
